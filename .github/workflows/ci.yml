@@ -43,7 +43,7 @@ jobs:
           elixir-version: '1.17'
       - run: mix deps.get
       - run: mix compile --warnings-as-errors
-      - run: mix test
+      - run: mix test --no-start
 
   python-sdk:
     runs-on: ubuntu-latest

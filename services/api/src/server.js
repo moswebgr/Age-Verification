@@ -165,6 +165,43 @@ app.post("/v1/sessions", rateLimit, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+// Server-to-server session creation for trusted integrations such as Discord bots.
+// Unlike the browser bootstrap route, this endpoint authenticates the relying party
+// with its private API key and does not depend on a browser Origin header.
+app.post("/v1/partner/sessions", rateLimit, loadApp, async (req, res, next) => {
+  try {
+    const minimumAge = Number(req.body?.minimum_age ?? 18);
+    const purpose = String(req.body?.purpose || "access").trim();
+    const jurisdiction = req.body?.jurisdiction == null ? null : String(req.body.jurisdiction).trim();
+
+    if (!Number.isInteger(minimumAge) || minimumAge < 1 || minimumAge > 120 ||
+        !/^[a-z0-9][a-z0-9._:-]{1,79}$/i.test(purpose) ||
+        (jurisdiction && !/^[A-Z]{2}(-[A-Z0-9]{2,3})?$/.test(jurisdiction))) {
+      return res.status(400).json({ error: "invalid_session_request" });
+    }
+
+    const sessionId = randomToken(32);
+    const browserToken = randomToken(32);
+    const expiresAt = new Date(Date.now() + TTL * 1000);
+
+    await pool.query(
+      `INSERT INTO verification_sessions
+       (id, app_id, browser_token_hash, minimum_age, purpose, jurisdiction, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [sessionId, req.relyingParty.app_id, sha256(browserToken), minimumAge, purpose, jurisdiction, expiresAt]
+    );
+
+    const base = process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`;
+    res.status(201).set("Cache-Control", "no-store").json({
+      session_id: sessionId,
+      authorization_url: `${base.replace(/\\/$/, "")}/authorize/${sessionId}`,
+      expires_at: expiresAt.toISOString()
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get("/v1/sessions/:sessionId", loadBrowserSession, (req, res) => {
   res.set("Cache-Control", "no-store").json({ status: req.session.status });
 });

@@ -228,7 +228,7 @@ app.get("/v1/partner/sessions/:sessionId/result", loadApp, async (req, res, next
 });
 
 app.get("/authorize/:sessionId", (_req, res) => {
-  res.status(503).type("html").send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Age verification</title><body style="font:16px system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#172554"><h1>Secure age verification</h1><p>The API and session service are running, but no EU wallet / proof verifier is configured yet.</p><p>This session cannot be approved in this environment. No age check has been completed.</p></body></html>`);
+  res.status(503).type("html").send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Age verification</title><body style="font:16px system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#172554"><h1>Secure age verification</h1><p>The API and session service are running, but no EU wallet / proof verifier is configured yet.</p><p>This session cannot be approved in this environment. No age check has been completed.</p><script>setTimeout(function(){window.close()},1200)</script></body></html>`);
 });
 
 app.use((err, _req, res, _next) => {

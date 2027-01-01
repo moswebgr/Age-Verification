@@ -6,7 +6,6 @@
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: MosWeb
- * License: GPL-2.0-or-later
  * Text Domain: ageverify
  */
 
@@ -21,7 +20,9 @@ final class AgeVerify_WordPress_Plugin {
         add_action('admin_menu', array($this, 'admin_menu'));
         add_action('admin_init', array($this, 'register_settings'));
         add_action('wp_enqueue_scripts', array($this, 'register_assets'));
+        add_action('rest_api_init', array($this, 'register_rest_routes'));
         add_shortcode('age_verify', array($this, 'render_shortcode'));
+        add_shortcode('age_verify_gate', array($this, 'render_gate_shortcode'));
     }
 
     public function admin_menu() {
@@ -116,6 +117,134 @@ final class AgeVerify_WordPress_Plugin {
         );
     }
 
+    public function register_rest_routes() {
+        register_rest_route('ageverify/v1', '/result', array(
+            'methods' => 'POST',
+            'callback' => array($this, 'confirm_result'),
+            'permission_callback' => '__return_true',
+            'args' => array(
+                'session_id' => array(
+                    'required' => true,
+                    'sanitize_callback' => 'sanitize_text_field',
+                ),
+            ),
+        ));
+    }
+
+    private function set_gate_cookie($minimum_age) {
+        $payload = wp_json_encode(array(
+            'minimum_age' => (int) $minimum_age,
+            'expires_at' => time() + HOUR_IN_SECONDS,
+        ));
+        $encoded = rtrim(strtr(base64_encode($payload), '+/', '-_'), '=');
+        $signature = hash_hmac('sha256', $encoded, wp_salt('auth'));
+        setcookie('ageverify_gate', $encoded . '.' . $signature, array(
+            'expires' => time() + HOUR_IN_SECONDS,
+            'path' => COOKIEPATH ? COOKIEPATH : '/',
+            'secure' => is_ssl(),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ));
+    }
+
+    private function clear_gate_cookie() {
+        setcookie('ageverify_gate', '', array(
+            'expires' => time() - HOUR_IN_SECONDS,
+            'path' => COOKIEPATH ? COOKIEPATH : '/',
+            'secure' => is_ssl(),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ));
+    }
+
+    private function has_verified_age($minimum_age) {
+        if (empty($_COOKIE['ageverify_gate'])) {
+            return false;
+        }
+        $parts = explode('.', (string) $_COOKIE['ageverify_gate']);
+        if (count($parts) !== 2) {
+            return false;
+        }
+        list($encoded, $signature) = $parts;
+        $expected = hash_hmac('sha256', $encoded, wp_salt('auth'));
+        if (!hash_equals($expected, $signature)) {
+            return false;
+        }
+        $json = base64_decode(strtr($encoded, '-_', '+/'));
+        $payload = json_decode($json, true);
+        return is_array($payload)
+            && isset($payload['minimum_age'], $payload['expires_at'])
+            && (int) $payload['minimum_age'] >= (int) $minimum_age
+            && (int) $payload['expires_at'] > time();
+    }
+
+    public function confirm_result($request) {
+        $session_id = (string) $request->get_param('session_id');
+        if (!preg_match('/^[A-Za-z0-9_-]{40,64}$/', $session_id)) {
+            return new WP_Error('ageverify_invalid_session', __('Invalid verification session.', 'ageverify'), array('status' => 400));
+        }
+
+        $settings = $this->settings();
+        $api_url = $settings['api_base_url'] ?? '';
+        $app_id = $settings['app_id'] ?? '';
+        if (!$api_url || !$app_id || !defined('AGEVERIFY_API_KEY') || !AGEVERIFY_API_KEY) {
+            return new WP_Error('ageverify_not_configured', __('The server-side AgeVerify API key is not configured.', 'ageverify'), array('status' => 503));
+        }
+
+        $url = trailingslashit($api_url) . 'v1/partner/sessions/' . rawurlencode($session_id) . '/result';
+        $response = wp_remote_get($url, array(
+            'timeout' => 10,
+            'redirection' => 0,
+            'headers' => array(
+                'Accept' => 'application/json',
+                'X-AgeVerify-App' => $app_id,
+                'Authorization' => 'Bearer ' . AGEVERIFY_API_KEY,
+            ),
+        ));
+        if (is_wp_error($response)) {
+            return new WP_Error('ageverify_upstream_error', __('Could not contact the AgeVerify service.', 'ageverify'), array('status' => 502));
+        }
+
+        $status = wp_remote_retrieve_response_code($response);
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if ($status === 409) {
+            return new WP_REST_Response(array('status' => $data['status'] ?? 'pending'), 202);
+        }
+        if ($status !== 200 || !is_array($data) || ($data['status'] ?? '') !== 'verified') {
+            return new WP_Error('ageverify_result_unavailable', __('The authoritative verification result is unavailable.', 'ageverify'), array('status' => 502));
+        }
+
+        $minimum_age = (int) ($data['minimum_age'] ?? 0);
+        $met = ($data['age_threshold_met'] ?? false) === true;
+        if ($met && $minimum_age > 0) {
+            $this->set_gate_cookie($minimum_age);
+        } else {
+            $this->clear_gate_cookie();
+        }
+
+        return new WP_REST_Response(array(
+            'status' => 'verified',
+            'minimum_age' => $minimum_age,
+            'age_threshold_met' => $met,
+        ), 200);
+    }
+
+    public function render_gate_shortcode($atts, $content = '') {
+        $atts = shortcode_atts(array(
+            'minimum_age' => '18',
+            'message' => __('You must verify your age to view this content.', 'ageverify'),
+        ), $atts, 'age_verify_gate');
+        $minimum_age = absint($atts['minimum_age']);
+        if ($minimum_age < 1 || $minimum_age > 120) {
+            return '';
+        }
+        if ($this->has_verified_age($minimum_age)) {
+            return do_shortcode($content);
+        }
+        return '<div class="ageverify-gate-message"><p>' . esc_html($atts['message']) . '</p>' .
+            do_shortcode('[age_verify minimum_age="' . $minimum_age . '"]') . '</div>';
+    }
+
     public function render_shortcode($atts) {
         $settings = $this->settings();
         $api_url = $settings['api_base_url'] ?? '';
@@ -144,6 +273,7 @@ final class AgeVerify_WordPress_Plugin {
             'apiBaseUrl' => $api_url,
             'appId' => $app_id,
             'allowedAuthOrigins' => array(untrailingslashit($api_url)),
+            'resultEndpoint' => rest_url('ageverify/v1/result'),
         );
         wp_add_inline_script('ageverify-wordpress', 'window.AgeVerifyWordPressConfig = ' . wp_json_encode($config) . ';', 'before');
 

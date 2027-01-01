@@ -24,17 +24,21 @@ Age Verification is being built as a reusable age-assurance service for social n
 
 🚧 **Early development — not production-ready.**
 
+The repository now includes an initial Node.js/PostgreSQL API foundation and a starter WordPress plugin, but no production proof verifier. See `services/api/README.md` before running it.
+
 The repository currently contains:
-- An early embeddable JavaScript popup SDK in `packages/widget/ageverify.js`.
+- An embeddable JavaScript popup SDK in `packages/widget/ageverify.js`.
 - A proposed API contract and integration guide in `docs/integration.md`.
 - An EU interoperability strategy in `docs/eu-interop.md`.
 - A cross-CMS and cross-platform integration strategy in `docs/platform-compatibility.md`.
 - Social-network integration constraints and partner checklist in `docs/social-platforms.md`.
 - A framework-neutral custom element in `packages/widget/ageverify-element.js`.
 - A WordPress integration starter specification in `integrations/wordpress/README.md`.
+- An initial WordPress shortcode plugin in `integrations/wordpress/ageverify/`.
+- A Node.js/PostgreSQL API service, schema, app provisioning script and container setup in `services/api/`.
 - The API and SDK roadmap in `docs/api-and-sdk-roadmap.md`.
 
-The popup SDK is an integration client only. The production verification backend, wallet/issuer connections, trusted issuer validation, platform registration, and conformance testing are **not implemented yet**. Do not use the current browser SDK result as proof of age or as the sole access-control mechanism.
+The API now supports short-lived sessions, origin allow-lists, browser session tokens, internal verifier completion, and authenticated server-to-server result retrieval. However, the EU wallet / mdoc / OpenID4VP proof verifier, trusted issuer list validation, production deployment hardening, and end-to-end conformance testing are **not implemented yet**. The authorization page explicitly refuses verification until a real verifier is configured. Do not use a browser SDK event as proof of age or as the sole access-control mechanism.
 
 ## How the intended flow works
 
@@ -114,13 +118,15 @@ A privacy-preserving design does not itself guarantee GDPR compliance. Deployers
 - [x] Define popup SDK integration shape.
 - [x] Document the social-platform API contract.
 - [x] Document the EU interoperability approach.
-- [ ] Implement the verification session backend.
+- [x] Implement the initial verification session API and PostgreSQL schema.
+- [x] Add authenticated relying-party result retrieval.
+- [x] Add initial WordPress shortcode plugin and setup instructions.
 - [ ] Integrate the EU age-verification blueprint.
 - [ ] Implement trusted issuer metadata and credential validation.
-- [ ] Add authenticated server-to-server result retrieval.
+- [ ] Implement and integrate the EU age-verification proof verifier and trusted-list validation.
 - [ ] Add platform dashboard, app registration, keys, and policy configuration.
 - [ ] Publish stable OpenAPI contract and authenticated server-to-server API.
-- [ ] Build and test the WordPress plugin; then Drupal and Joomla modules.
+- [ ] Complete WordPress plugin server-side enforcement and automated integration tests; then Drupal and Joomla modules.
 - [ ] Add Shopify/Wix integration recipes subject to their platform capabilities and reviews.
 - [ ] Add server SDKs for PHP, Node.js, Python, Java, and .NET.
 - [ ] Add native mobile SDKs and wallet handoff.

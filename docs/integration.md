@@ -54,8 +54,7 @@ Body:
 {
   "purpose": "social-platform-access",
   "minimum_age": 18,
-  "jurisdiction": "EU",
-  "return_url": "https://social.example/path"
+  "jurisdiction": "EU"
 }
 ```
 
@@ -64,8 +63,10 @@ Response:
 ```json
 {
   "session_id": "opaque-random-id",
+  "session_token": "one-time-browser-bearer-token",
   "authorization_url": "https://verify.example/authorize/opaque-random-id",
-  "status_url": "v1/sessions/opaque-random-id"
+  "status_url": "/v1/sessions/opaque-random-id",
+  "expires_at": "2027-01-01T12:05:00.000Z"
 }
 ```
 
@@ -77,13 +78,13 @@ Possible responses:
 
 ```json
 { "status": "pending" }
-{ "status": "verified", "verification_id": "opaque-reference" }
+{ "status": "verified" }
 { "status": "denied" }
 { "status": "expired" }
 { "status": "failed" }
 ```
 
-The backend must bind the session to the relying party, requested age threshold, purpose, nonce, expiry, and one-time state. It must validate issuer trust, cryptographic signature, credential status/revocation, audience and replay protections. A successful result must be retrievable by the relying party backend through an authenticated server-to-server endpoint or signed, short-lived token.
+The API creates an opaque, short-lived browser token and binds the session to the relying party, requested age threshold, purpose, and expiry. The browser token authorises status polling only; it is not proof of age. The trusted EU proof verifier is not implemented yet. After it validates issuer trust, cryptographic signature, credential status/revocation, audience, one-time use and replay protections, it may call the internal verifier completion endpoint. The relying party backend retrieves the authoritative minimal result from `GET /v1/partner/sessions/{session_id}/result` using its server-side API key.
 
 ## UX requirements
 
@@ -95,8 +96,8 @@ The backend must bind the session to the relying party, requested age threshold,
 
 ## Integration security checklist
 
-- [ ] Register each relying party and allowed callback/origin.
-- [ ] Authenticate API calls with per-application credentials; rotate secrets.
+- [x] Register each relying party and exact allowed browser origin using the API provisioning script.
+- [x] Authenticate partner result retrieval with per-application server credentials; rotate secrets.
 - [ ] Enforce CSRF protection and strict CORS on the backend.
 - [ ] Use cryptographically random, single-use, short-lived sessions.
 - [ ] Enforce the result on the platform backend, never only in JavaScript.

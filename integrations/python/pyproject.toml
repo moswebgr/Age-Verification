@@ -21,4 +21,4 @@ include = ["ageverify*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-DJANGO_SETTINGS_MODULE = "ageverify_test_settings"
+DJANGO_SETTINGS_MODULE = "ageverify.test_settings"

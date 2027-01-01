@@ -15,6 +15,31 @@ app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "16kb", strict: true }));
 
+// CORS is granted only to the exact origins registered for the public app ID.
+app.use("/v1", async (req, res, next) => {
+  const origin = req.get("Origin");
+  if (!origin) return next(); // server-to-server request
+  const appId = req.get("X-AgeVerify-App");
+  if (!appId) return res.status(403).json({ error: "missing_app_id" });
+  try {
+    const result = await pool.query(
+      "SELECT allowed_origins, active FROM relying_parties WHERE app_id = $1",
+      [appId]
+    );
+    const party = result.rows[0];
+    if (!party || !party.active || !party.allowed_origins.includes(origin)) {
+      return res.status(403).json({ error: "origin_not_allowed" });
+    }
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Accept, Content-Type, Authorization, X-AgeVerify-App");
+    res.set("Access-Control-Max-Age", "600");
+    res.vary("Origin");
+    if (req.method === "OPTIONS") return res.status(204).end();
+    next();
+  } catch (error) { next(error); }
+});
+
 function rateLimit(req, res, next) {
   const now = Date.now();
   const windowMs = Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000);
@@ -179,6 +204,10 @@ app.post("/v1/internal/sessions/:sessionId/deny", requireInternal, async (req, r
 // Partner backend endpoint: the only place where a platform gets an authoritative outcome.
 app.get("/v1/partner/sessions/:sessionId/result", loadApp, async (req, res, next) => {
   try {
+    await pool.query(
+      "UPDATE verification_sessions SET status = 'expired' WHERE id = $1 AND app_id = $2 AND status = 'pending' AND expires_at <= NOW()",
+      [req.params.sessionId, req.relyingParty.app_id]
+    );
     const result = await pool.query(
       `SELECT id, minimum_age, status, age_threshold_met, expires_at
        FROM verification_sessions WHERE id = $1 AND app_id = $2`,

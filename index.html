@@ -169,6 +169,96 @@
       margin-top:24px!important;
     }
 
+
+    /* Final alignment pass: center the landing page consistently on every viewport */
+    main, main > section { text-align:center; }
+    .hero {
+      display:flex !important;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      width:min(100% - 44px,var(--max));
+      margin-inline:auto;
+      gap:36px;
+    }
+    .hero > div:first-child {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+    .hero .lead { margin-inline:auto; }
+    .hero .actions, .cta .actions, #contribute > .actions {
+      justify-content:center !important;
+      align-items:center;
+      margin-inline:auto;
+    }
+    .visual { width:min(100%,620px); margin-inline:auto; }
+    .sectionhead {
+      width:min(100%,760px);
+      margin:0 auto 34px;
+      text-align:center;
+    }
+    .grid, .integrations {
+      width:100%;
+      justify-content:center;
+      justify-items:stretch;
+    }
+    .feature, .integration {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+    .feature .icon { margin-inline:auto; }
+    .integrationtop { justify-content:center; gap:14px; }
+    .flow { justify-items:stretch; }
+    .step { text-align:center; }
+    .privacy {
+      grid-template-columns:minmax(0,1fr);
+      justify-items:center;
+      text-align:center;
+    }
+    .privacy > div, .checks { width:100%; }
+    .checks { justify-items:center; }
+    .check { justify-content:center; text-align:center; }
+    .notice {
+      width:min(100%,820px);
+      margin:26px auto 0;
+      text-align:center;
+    }
+    #contribute {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+    #contribute > .sectionhead,
+    #contribute > .grid,
+    #contribute > .notice,
+    #contribute > .actions {
+      width:100%;
+      margin-inline:auto !important;
+    }
+    #contribute > .sectionhead { max-width:760px; }
+    #contribute > .notice { max-width:820px; }
+    .cta { text-align:center; }
+    .footer .footrow {
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+    .footlinks { justify-content:center; }
+    .footer .wrap:last-child { text-align:center; }
+    @media(max-width:700px) {
+      .hero { width:calc(100% - 36px); padding:48px 0; }
+      .hero > div:first-child { align-items:center; }
+      .grid, .integrations, .flow { grid-template-columns:minmax(0,1fr); }
+      .privacy { padding:24px; }
+      .check { justify-content:center; text-align:center; }
+      .nav { justify-content:center; }
+    }
   </style>
 </head>
 <body>

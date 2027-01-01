@@ -1,5 +1,7 @@
 # 🇪🇺 Age Verification
 
+**Project website:** [Age Verification landing page](https://moswebgr.github.io/Age-Verification/)
+
 <p align="center">
   <strong>Privacy-first, open-source age assurance for social platforms</strong><br />
   An independent project by <a href="https://github.com/moswebgr">MosWeb</a>
@@ -147,7 +149,7 @@ A privacy-preserving design does not itself guarantee GDPR compliance. Deployers
 
 ## License
 
-No license has been selected yet. Until a license file is added, all rights are reserved by the repository owner; public visibility alone does not grant permission to reuse, modify, or redistribute the code.
+Licensed under the [Apache License 2.0](LICENSE). You may use, modify, and redistribute the project in accordance with its terms.
 
 ---
 

@@ -1,9 +1,7 @@
 /**
- * Age Verification popup SDK (early integration client).
- *
- * The widget does not identify users or validate credentials itself.
- * It delegates the proof flow to the configured Age Verification server.
- * Never treat browser-side state as proof of age.
+ * AgeVerify browser SDK.
+ * Browser events are UX signals only; the platform backend must retrieve the
+ * authoritative outcome from /v1/partner/... using its private API key.
  */
 (function (global) {
   "use strict";
@@ -21,16 +19,17 @@
     var allowedAuthOrigins = (options.allowedAuthOrigins || [])
       .map(function (origin) { return new URL(origin).origin; });
 
-    function request(path, body) {
+    function request(path, body, sessionToken) {
+      var headers = { "Accept": "application/json", "X-AgeVerify-App": options.appId };
+      if (body) headers["Content-Type"] = "application/json";
+      if (sessionToken) headers.Authorization = "Bearer " + sessionToken;
       return fetch(new URL(path, apiBase.origin + apiBase.pathname.replace(/\/$/, "") + "/"), {
         method: body ? "POST" : "GET",
-        headers: Object.assign(
-          { "Accept": "application/json", "X-AgeVerify-App": options.appId },
-          body ? { "Content-Type": "application/json" } : {}
-        ),
+        headers: headers,
         body: body ? JSON.stringify(body) : undefined,
         credentials: "omit",
-        cache: "no-store"
+        cache: "no-store",
+        referrerPolicy: "strict-origin-when-cross-origin"
       }).then(function (response) {
         if (!response.ok) throw new Error("Age verification request failed (" + response.status + ")");
         return response.json();
@@ -44,34 +43,36 @@
         return Promise.reject(new Error("minimumAge must be an integer from 1 to 120"));
       }
 
+      // Open synchronously during the user's click so popup blockers do not
+      // reject the window after the asynchronous session-creation request.
+      var popup = global.open("about:blank", "ageverify-pending", "popup,width=520,height=720,resizable=yes,scrollbars=yes");
+      if (!popup) return Promise.reject(new Error("Popup blocked. Please allow popups and try again."));
+
       return request("v1/sessions", {
         purpose: config.purpose || "access",
         minimum_age: threshold,
-        jurisdiction: config.jurisdiction || null,
-        return_url: global.location.origin + global.location.pathname
+        jurisdiction: config.jurisdiction || null
       }).then(function (session) {
-        if (!session.session_id || !session.authorization_url || !session.status_url) {
+        if (!session.session_id || !session.session_token || !session.authorization_url || !session.status_url) {
           throw new Error("Invalid session response from AgeVerify server");
         }
 
         var authUrl = new URL(session.authorization_url);
-        if (authUrl.protocol !== "https:" || allowedAuthOrigins.indexOf(authUrl.origin) === -1) {
+        if ((authUrl.protocol !== "https:" && authUrl.hostname !== "localhost") ||
+            allowedAuthOrigins.indexOf(authUrl.origin) === -1) {
           throw new Error("Authorization URL origin is not allow-listed");
         }
 
-        var popup = global.open(
-          authUrl.href,
-          "ageverify-" + session.session_id,
-          "popup,width=520,height=720,resizable=yes,scrollbars=yes"
-        );
-
-        if (!popup) throw new Error("Popup blocked. Please allow popups and try again.");
+        popup.name = "ageverify-" + session.session_id;
+        popup.location.href = authUrl.href;
 
         return new Promise(function (resolve, reject) {
           var finished = false;
           var started = Date.now();
           var timeoutMs = Number(options.timeoutMs || 180000);
           var pollMs = Number(options.pollIntervalMs || 1500);
+          var timer;
+          var deadline;
 
           function cleanup() {
             if (timer) global.clearInterval(timer);
@@ -92,14 +93,14 @@
               fail(new Error("Verification window was closed"));
               return;
             }
-            request(session.status_url, null).then(function (result) {
+            request(session.status_url, null, session.session_token).then(function (result) {
               if (result.status === "verified") {
                 finished = true;
                 cleanup();
                 resolve({
                   verified: true,
                   minimumAge: threshold,
-                  verificationId: result.verification_id || null
+                  verificationId: session.session_id
                 });
               } else if (result.status === "denied" || result.status === "expired" || result.status === "failed") {
                 fail(new Error("Age verification " + result.status));
@@ -107,12 +108,15 @@
             }).catch(fail);
           }
 
-          var timer = global.setInterval(poll, pollMs);
-          var deadline = global.setTimeout(function () {
+          timer = global.setInterval(poll, pollMs);
+          deadline = global.setTimeout(function () {
             fail(new Error("Age verification timed out"));
           }, timeoutMs);
           poll();
         });
+      }).catch(function (error) {
+        if (popup && !popup.closed) popup.close();
+        throw error;
       });
     }
 

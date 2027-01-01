@@ -98,12 +98,20 @@ final class AgeVerify_WordPress_Plugin {
     }
 
     public function register_assets() {
-        $file = plugin_dir_path(__FILE__) . 'assets/ageverify.js';
+        $sdk_file = plugin_dir_path(__FILE__) . 'assets/ageverify-sdk.js';
+        $wp_file = plugin_dir_path(__FILE__) . 'assets/ageverify.js';
         wp_register_script(
-            'ageverify-widget',
-            plugins_url('assets/ageverify.js', __FILE__),
+            'ageverify-sdk',
+            plugins_url('assets/ageverify-sdk.js', __FILE__),
             array(),
-            file_exists($file) ? (string) filemtime($file) : '0.1.0',
+            file_exists($sdk_file) ? (string) filemtime($sdk_file) : '0.1.0',
+            array('in_footer' => true)
+        );
+        wp_register_script(
+            'ageverify-wordpress',
+            plugins_url('assets/ageverify.js', __FILE__),
+            array('ageverify-sdk'),
+            file_exists($wp_file) ? (string) filemtime($wp_file) : '0.1.0',
             array('in_footer' => true)
         );
     }
@@ -131,13 +139,13 @@ final class AgeVerify_WordPress_Plugin {
             return '';
         }
 
-        wp_enqueue_script('ageverify-widget');
+        wp_enqueue_script('ageverify-wordpress');
         $config = array(
             'apiBaseUrl' => $api_url,
             'appId' => $app_id,
             'allowedAuthOrigins' => array(untrailingslashit($api_url)),
         );
-        wp_add_inline_script('ageverify-widget', 'window.AgeVerifyWordPressConfig = ' . wp_json_encode($config) . ';', 'before');
+        wp_add_inline_script('ageverify-wordpress', 'window.AgeVerifyWordPressConfig = ' . wp_json_encode($config) . ';', 'before');
 
         $id = wp_unique_id('ageverify-');
         $label = sanitize_text_field($atts['label']);

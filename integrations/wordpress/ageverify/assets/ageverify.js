@@ -38,6 +38,8 @@
       root.dispatchEvent(new CustomEvent("ageverify:verified", {
         bubbles: true, detail: { minimumAge: authoritative.minimum_age }
       }));
+      // Reload so the PHP shortcode gate can read the newly issued HttpOnly cookie.
+      window.setTimeout(function () { window.location.reload(); }, 500);
     } catch (error) {
       status.textContent = "Age verification is unavailable. Please try again later.";
       root.dispatchEvent(new CustomEvent("ageverify:error", {

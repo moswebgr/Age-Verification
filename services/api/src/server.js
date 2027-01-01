@@ -92,7 +92,7 @@ async function loadBrowserSession(req, res, next) {
     const token = (req.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token) return res.status(401).json({ error: "missing_session_token" });
     const result = await pool.query(
-      "SELECT id, app_id, browser_token_hash, minimum_age, purpose, status, expires_at FROM verification_sessions WHERE id = $1",
+      "SELECT id, app_id, browser_token_hash, minimum_age, purpose, status, age_threshold_met, expires_at FROM verification_sessions WHERE id = $1",
       [req.params.sessionId]
     );
     const session = result.rows[0];
@@ -203,7 +203,14 @@ app.post("/v1/partner/sessions", rateLimit, loadApp, async (req, res, next) => {
 });
 
 app.get("/v1/sessions/:sessionId", loadBrowserSession, (req, res) => {
-  res.set("Cache-Control", "no-store").json({ status: req.session.status });
+  res.set("Cache-Control", "no-store").json({
+    status: req.session.status,
+    // Expose only the boolean threshold outcome to the holder of this
+    // short-lived session token; never expose identity or birth-date data.
+    ...(req.session.status === "verified"
+      ? { age_threshold_met: req.session.age_threshold_met === true }
+      : {})
+  });
 });
 
 // This route is for a trusted verifier adapter running server-side only.

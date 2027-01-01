@@ -87,3 +87,8 @@ This endpoint is an internal trust boundary, not a proof validator. Never call i
 - Run migrations through a controlled migration process in production; do not rely on the Compose init hook.
 
 This service is an early backend foundation, not a certified or production-ready age verification service.
+
+
+## Browser result integrity
+
+The browser session-status endpoint returns `age_threshold_met` only after a session reaches `verified`. The browser SDK must require this field to be exactly `true` before resolving its UX promise as successful. A `verified` proof that does not meet the requested threshold must never be treated as access approval. The relying platform must still retrieve the authoritative result from its authenticated server-side partner endpoint; browser events and SDK promises are not an access-control trust boundary.

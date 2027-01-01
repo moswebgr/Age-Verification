@@ -23,7 +23,9 @@
       var headers = { "Accept": "application/json", "X-AgeVerify-App": options.appId };
       if (body) headers["Content-Type"] = "application/json";
       if (sessionToken) headers.Authorization = "Bearer " + sessionToken;
-      return fetch(new URL(path, apiBase.origin + apiBase.pathname.replace(/\/$/, "") + "/"), {
+      var url = new URL(path, apiBase.origin + apiBase.pathname.replace(/\/$/, "") + "/");
+      url.searchParams.set("app_id", options.appId);
+      return fetch(url, {
         method: body ? "POST" : "GET",
         headers: headers,
         body: body ? JSON.stringify(body) : undefined,

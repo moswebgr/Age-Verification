@@ -44,6 +44,13 @@ The repository currently contains:
 
 The API now supports short-lived sessions, origin allow-lists, browser session tokens, internal verifier completion, and authenticated server-to-server result retrieval. However, the EU wallet / mdoc / OpenID4VP proof verifier, trusted issuer list validation, production deployment hardening, and end-to-end conformance testing are **not implemented yet**. The authorization page explicitly refuses verification until a real verifier is configured. Do not use a browser SDK event as proof of age or as the sole access-control mechanism.
 
+
+## API contract and implementation status
+
+- [OpenAPI 3.1 specification](services/api/openapi.yaml) describes the current HTTP API.
+- [Implementation status and production gates](docs/implementation-status.md) separates implemented functionality from production blockers.
+- [EU Proof of Age verifier plan](docs/eu-proof-of-age-verifier.md) records the required protocol, trust checks, and negative tests.
+
 ## How the intended flow works
 
 ```text

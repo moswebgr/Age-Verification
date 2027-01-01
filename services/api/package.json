@@ -16,6 +16,7 @@
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "pg": "^8.16.3",
-    "dotenv": "^16.6.1"
+    "dotenv": "^16.6.1",
+    "@openeudi/openid4vp": "0.21.1"
   }
 }

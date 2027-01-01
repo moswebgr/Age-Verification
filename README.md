@@ -100,7 +100,7 @@ The intended social-platform integration is deliberately small:
 <button id="age-check">Verify my age</button>
 ```
 
-See [Social platform integration](docs/integration.md) for the API contract and security requirements. For the broader CMS and social-network matrix, read [Platform compatibility](docs/platform-compatibility.md) and [Social platform integrations](docs/social-platforms.md).
+See [Social platform integration](docs/integration.md) for the API contract and security requirements. The WordPress plugin is in [integrations/wordpress/ageverify](integrations/wordpress/ageverify/); API setup is documented in [services/api/README.md](services/api/README.md). For the broader CMS and social-network matrix, read [Platform compatibility](docs/platform-compatibility.md) and [Social platform integrations](docs/social-platforms.md).
 
 ## Privacy and security principles
 

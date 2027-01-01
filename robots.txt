@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moswebgr.github.io/Age-Verification/sitemap.xml

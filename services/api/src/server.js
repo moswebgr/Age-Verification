@@ -3,6 +3,9 @@ import express from "express";
 import helmet from "helmet";
 import pg from "pg";
 import { randomToken, safeEqualHexOrBuffer, sha256, isValidOrigin } from "./security.js";
+import { assertRuntimeConfig } from "./config.js";
+
+assertRuntimeConfig();
 
 const { Pool } = pg;
 const app = express();

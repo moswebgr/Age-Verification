@@ -96,7 +96,7 @@ defmodule AgeVerify.Discord.Consumer do
   end
 
   defp edit(interaction, content) do
-    Interaction.edit_response(interaction, %{content: content, allowed_mentions: %{parse: []}})
+    Nostrum.Api.edit_interaction_response(interaction, %{content: content, allowed_mentions: %{parse: []}})
   end
 
   defp option(%DiscordInteraction{data: %{options: options}}, name) do

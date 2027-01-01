@@ -21,7 +21,8 @@ services:
       NODE_ENV: development
       PORT: 8080
       DATABASE_URL: postgres://ageverify:change-me-local-only@db:5432/ageverify
-      INTERNAL_VERIFIER_TOKEN: local-only-change-this-secret-before-use
+      INTERNAL_VERIFIER_TOKEN: ${INTERNAL_VERIFIER_TOKEN:-local-only-change-this-secret-before-use}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
     ports:
       - "8080:8080"
     depends_on:

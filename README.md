@@ -24,7 +24,7 @@ Age Verification is being built as a reusable age-assurance service for social n
 
 🚧 **Early development — not production-ready.**
 
-The repository now includes an initial Node.js/PostgreSQL API foundation and a starter WordPress plugin, but no production proof verifier. See `services/api/README.md` before running it.
+The repository now includes an initial Node.js/PostgreSQL API foundation and a WordPress plugin with server-side result confirmation and a signed-cookie content gate. It is still an early development build: the EU proof verifier and production hardening are not complete. See `services/api/README.md` and the plugin instructions before deployment.
 
 The repository currently contains:
 - An embeddable JavaScript popup SDK in `packages/widget/ageverify.js`.
@@ -120,13 +120,13 @@ A privacy-preserving design does not itself guarantee GDPR compliance. Deployers
 - [x] Document the EU interoperability approach.
 - [x] Implement the initial verification session API and PostgreSQL schema.
 - [x] Add authenticated relying-party result retrieval.
-- [x] Add initial WordPress shortcode plugin and setup instructions.
+- [x] Add WordPress shortcode plugin, authenticated result confirmation, and signed-cookie content gate.
 - [ ] Integrate the EU age-verification blueprint.
 - [ ] Implement trusted issuer metadata and credential validation.
 - [ ] Implement and integrate the EU age-verification proof verifier and trusted-list validation.
 - [ ] Add platform dashboard, app registration, keys, and policy configuration.
-- [ ] Publish stable OpenAPI contract and authenticated server-to-server API.
-- [ ] Complete WordPress plugin server-side enforcement and automated integration tests; then Drupal and Joomla modules.
+- [x] Publish initial OpenAPI 3.1 contract and authenticated server-to-server result API.
+- [ ] Complete WordPress end-to-end testing, page-cache bypass guidance, and production security review; then Drupal and Joomla modules.
 - [ ] Add Shopify/Wix integration recipes subject to their platform capabilities and reviews.
 - [ ] Add server SDKs for PHP, Node.js, Python, Java, and .NET.
 - [ ] Add native mobile SDKs and wallet handoff.

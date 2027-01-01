@@ -28,6 +28,11 @@ The repository currently contains:
 - An early embeddable JavaScript popup SDK in `packages/widget/ageverify.js`.
 - A proposed API contract and integration guide in `docs/integration.md`.
 - An EU interoperability strategy in `docs/eu-interop.md`.
+- A cross-CMS and cross-platform integration strategy in `docs/platform-compatibility.md`.
+- Social-network integration constraints and partner checklist in `docs/social-platforms.md`.
+- A framework-neutral custom element in `packages/widget/ageverify-element.js`.
+- A WordPress integration starter specification in `integrations/wordpress/README.md`.
+- The API and SDK roadmap in `docs/api-and-sdk-roadmap.md`.
 
 The popup SDK is an integration client only. The production verification backend, wallet/issuer connections, trusted issuer validation, platform registration, and conformance testing are **not implemented yet**. Do not use the current browser SDK result as proof of age or as the sole access-control mechanism.
 
@@ -91,7 +96,7 @@ The intended social-platform integration is deliberately small:
 <button id="age-check">Verify my age</button>
 ```
 
-See [Social platform integration](docs/integration.md) for the API contract and security requirements.
+See [Social platform integration](docs/integration.md) for the API contract and security requirements. For the broader CMS and social-network matrix, read [Platform compatibility](docs/platform-compatibility.md) and [Social platform integrations](docs/social-platforms.md).
 
 ## Privacy and security principles
 
@@ -114,8 +119,13 @@ A privacy-preserving design does not itself guarantee GDPR compliance. Deployers
 - [ ] Implement trusted issuer metadata and credential validation.
 - [ ] Add authenticated server-to-server result retrieval.
 - [ ] Add platform dashboard, app registration, keys, and policy configuration.
-- [ ] Add SDKs for PHP, Node.js, Python, and WordPress.
-- [ ] Complete conformance, penetration, and privacy reviews.
+- [ ] Publish stable OpenAPI contract and authenticated server-to-server API.
+- [ ] Build and test the WordPress plugin; then Drupal and Joomla modules.
+- [ ] Add Shopify/Wix integration recipes subject to their platform capabilities and reviews.
+- [ ] Add server SDKs for PHP, Node.js, Python, Java, and .NET.
+- [ ] Add native mobile SDKs and wallet handoff.
+- [ ] Build official social-platform integrations only where APIs/partner programmes permit them.
+- [ ] Complete conformance, penetration, accessibility, and privacy reviews.
 
 ## License
 

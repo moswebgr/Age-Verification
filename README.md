@@ -75,6 +75,15 @@ Useful official resources:
 
 Compatibility will be claimed only for specific, implemented and tested specifications. Protocol compatibility does not mean EU certification or automatic acceptance by every Member State.
 
+## Social platform UI preview
+
+<p align="center">
+  <img src="docs/assets/ageverify-social-preview.gif" alt="Browser recording of the AgeVerify age-check flow embedded in a social platform feed" width="760" />
+</p>
+<p align="center"><em>Real browser capture of the demo interface: social feed → AgeVerify popup → wallet handoff screen → age-result screen.</em></p>
+
+> **Demo-only notice:** The GIF records the actual rendered prototype UI in a browser. The wallet handoff and success screen are illustrative states; they do not perform a live EUDI Wallet transaction or verify a real person's age. The production verifier is still under development.
+
 ## Quick integration preview
 
 The intended social-platform integration is deliberately small:

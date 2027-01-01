@@ -44,6 +44,18 @@ Header: `Authorization: Bearer <session_token>`.
 
 Returns only `pending`, `verified`, `denied`, `expired`, or `failed`.
 
+### Create a session from a server integration
+
+Trusted server integrations (including the Discord bot) create sessions with:
+
+`POST /v1/partner/sessions`
+
+Headers: `X-AgeVerify-App: <app_id>`, `Authorization: Bearer <server_api_key>`.
+
+Body: `{"minimum_age":18,"purpose":"discord-community-access","jurisdiction":"EU"}`.
+
+The endpoint returns a short-lived `session_id`, `authorization_url`, and `expires_at`. It is server-to-server only and must never be called with a public/browser API key. The API key remains on the integration server.
+
 ### Retrieve authoritative partner result
 
 `GET /v1/partner/sessions/{session_id}/result`

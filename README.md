@@ -41,6 +41,7 @@ The repository currently contains:
 - A Python server-side SDK and Django helpers in `integrations/python/`, including session creation, authoritative result lookup, and a server-side `age_required` decorator.
 - A Node.js/PostgreSQL API service, schema, app provisioning script and container setup in `services/api/`.
 - The API and SDK roadmap in `docs/api-and-sdk-roadmap.md`.
+- The production release gates and evidence checklist in `docs/production-readiness.md`.
 
 The API now supports short-lived sessions, origin allow-lists, browser session tokens, internal verifier completion, and authenticated server-to-server result retrieval. However, the EU wallet / mdoc / OpenID4VP proof verifier, trusted issuer list validation, production deployment hardening, and end-to-end conformance testing are **not implemented yet**. The authorization page explicitly refuses verification until a real verifier is configured. Do not use a browser SDK event as proof of age or as the sole access-control mechanism.
 

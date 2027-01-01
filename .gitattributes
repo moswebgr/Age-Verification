@@ -1,0 +1,5 @@
+# Keep all maintained SDK source files visible to GitHub Linguist.
+# These are first-party implementations, not vendored or generated code.
+*.py linguist-detectable=true linguist-vendored=false
+*.ex linguist-detectable=true linguist-vendored=false
+*.exs linguist-detectable=true linguist-vendored=false

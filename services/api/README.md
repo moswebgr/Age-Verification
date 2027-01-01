@@ -71,6 +71,7 @@ This endpoint is an internal trust boundary, not a proof validator. Never call i
 - The internal completion endpoint assumes a trusted adapter has already validated the proof. It does not validate issuer signatures or trusted-list membership itself.
 - Rate limiting is in-process; production deployments need a shared rate limiter, proxy-aware IP configuration, TLS, monitoring, key rotation and database backups.
 - Configure `PUBLIC_BASE_URL` to the public HTTPS verifier origin in production.
+- For WordPress, define `AGEVERIFY_API_KEY` in `wp-config.php`; enter only the public app ID and API URL in the plugin settings. The plugin's `[age_verify_gate]` cookie is signed and HttpOnly, but pages using it must be excluded from full-page caches.
 - Run migrations through a controlled migration process in production; do not rely on the Compose init hook.
 
 This service is an early backend foundation, not a certified or production-ready age verification service.

@@ -65,6 +65,50 @@
       *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
 
+  
+    
+    /* Centered layout: keep all landing-page sections aligned to the center */
+    .nav{justify-content:center;position:relative;gap:28px;flex-wrap:wrap}
+    .brand{justify-content:center}
+    .navlinks{justify-content:center}
+    .navcta{position:absolute;right:0}
+    .menu{position:absolute;right:0}
+    .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:42px}
+    .hero>div:first-child{width:100%;display:flex;flex-direction:column;align-items:center}
+    .hero .lead{margin-left:auto;margin-right:auto}
+    .hero .actions{justify-content:center}
+    .visual{width:min(100%,620px);margin-inline:auto;text-align:center}
+    .sectionhead{margin-left:auto;margin-right:auto;text-align:center}
+    .grid,.integrations{justify-items:stretch}
+    .feature,.integration{text-align:center;display:flex;flex-direction:column;align-items:center}
+    .feature .icon{margin-left:auto;margin-right:auto}
+    .integrationtop{width:100%;justify-content:center;gap:14px}
+    .flow{justify-items:stretch;text-align:center}
+    .step{text-align:center}
+    .privacy{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .privacy>div{width:100%}
+    .checks{justify-items:center}
+    .check{justify-content:center;text-align:center;max-width:620px}
+    .codebox{text-align:left}
+    .notice{text-align:center}
+    .cta{text-align:center}
+    .footer .footrow{justify-content:center;align-items:center;text-align:center}
+    .footlinks{justify-content:center}
+    .footer .wrap:last-child{text-align:center}
+    @media(max-width:700px){
+      .nav{justify-content:center;gap:12px}
+      .navcta{display:none}
+      .menu{right:0}
+      .hero{padding-top:48px}
+      .hero>div:first-child{align-items:center}
+      .hero .actions{width:100%;justify-content:center}
+      .privacy{padding:24px}
+      .checks{width:100%}
+      .check{align-items:flex-start;text-align:left;justify-content:flex-start}
+      .footrow{align-items:center!important;text-align:center!important}
+      .footlinks{justify-content:center}
+    }
+
   </style>
 </head>
 <body>

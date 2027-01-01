@@ -70,6 +70,12 @@ Response:
 }
 ```
 
+### Server-to-server integrations
+
+Bots and other trusted server integrations must create sessions through `POST /v1/partner/sessions`, using both `X-AgeVerify-App: <app_id>` and `Authorization: Bearer <server_api_key>`. The JSON body accepts `minimum_age`, `purpose`, and optional `jurisdiction`. The API returns a short-lived session ID, hosted authorization URL, and expiry time.
+
+This route is intended for backend integrations such as the Elixir Discord bot. Never place the partner API key in Discord command options, browser code, or public repositories. See [the Discord Elixir integration](../integrations/discord-elixir/README.md).
+
 ### Poll session
 
 `GET /v1/sessions/{session_id}`

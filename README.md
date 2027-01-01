@@ -36,6 +36,7 @@ The repository currently contains:
 - A WordPress integration starter specification in `integrations/wordpress/README.md`.
 - An initial WordPress shortcode plugin in `integrations/wordpress/ageverify/`.
 - An initial Elixir/Nostrum Discord bot integration in `integrations/discord-elixir/`, with `/verify` and `/verify_status` commands and authenticated partner-session API support.
+- A Python server-side SDK and Django helpers in `integrations/python/`, including session creation, authoritative result lookup, and a server-side `age_required` decorator.
 - A Node.js/PostgreSQL API service, schema, app provisioning script and container setup in `services/api/`.
 - The API and SDK roadmap in `docs/api-and-sdk-roadmap.md`.
 
@@ -138,7 +139,7 @@ A privacy-preserving design does not itself guarantee GDPR compliance. Deployers
 - [x] Publish initial OpenAPI 3.1 contract and authenticated server-to-server result API.
 - [ ] Complete WordPress end-to-end testing, page-cache bypass guidance, and production security review; then Drupal and Joomla modules.
 - [ ] Add Shopify/Wix integration recipes subject to their platform capabilities and reviews.
-- [ ] Add server SDKs for PHP, Node.js, Python, Java, and .NET.
+- [ ] Complete Python/Django end-to-end testing and production hardening; add server SDKs for PHP, Java, and .NET.
 - [ ] Add native mobile SDKs and wallet handoff.
 - [ ] Complete and test the Elixir Discord integration, including Discord deployment, role-policy controls, and proof-verifier-backed results.
 - [ ] Build official social-platform integrations only where APIs/partner programmes permit them.

@@ -6,7 +6,7 @@ Age Verification is designed as a protocol and service, not as a plugin tied to 
 
 1. **Universal web integration** — framework-neutral JavaScript SDK and optional Web Component. Works on sites that permit custom JavaScript.
 2. **Server API** — HTTPS/JSON REST API for any backend language or hosting environment.
-3. **Server SDKs** — thin clients for Node.js, PHP, Python, Java, and .NET. These clients authenticate platform-to-platform calls; they must never expose private API secrets in browser code.
+3. **Server SDKs** — thin clients for Node.js, Python (initial SDK and Django helpers in `integrations/python/`), PHP, Java, and .NET. These clients authenticate platform-to-platform calls; they must never expose private API secrets in browser code.
 4. **CMS extensions** — native plugins/modules that configure the public app ID, API URL, age threshold, placement, and accessibility text.
 5. **Mobile integration** — native iOS/Android SDKs or standards-based app-to-wallet handoff, subject to platform and wallet capabilities.
 6. **Social-network integrations** — official platform apps/API integrations only where the network exposes a supported extension, login, moderation, or age-assurance interface.

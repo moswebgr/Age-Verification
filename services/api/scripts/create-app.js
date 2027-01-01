@@ -9,7 +9,7 @@ const origins = (process.env.APP_ORIGINS || "").split(",").map(x => x.trim()).fi
 
 if (!process.env.DATABASE_URL || !appId || !/^[a-zA-Z0-9_-]{3,64}$/.test(appId) ||
     !origins.length || origins.some(origin => {
-      try { const u = new URL(origin); return !["https:", "http:"].includes(u.protocol) || u.origin !== origin; }
+      try { const u = new URL(origin); return (u.protocol !== "https:" && !(u.protocol === "http:" && u.hostname === "localhost")) || u.origin !== origin; }
       catch { return true; }
     })) {
   console.error("Set DATABASE_URL, APP_ID, and APP_ORIGINS (comma-separated exact origins).");

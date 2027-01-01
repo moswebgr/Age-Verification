@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { randomBytes } from "node:crypto";
 import pg from "pg";
 import { sha256 } from "../src/security.js";

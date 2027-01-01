@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "default_jurisdiction": null,
+  "fallback": "none",
+  "jurisdictions": {
+    "GR": {
+      "enabled": true,
+      "methods": [
+        {
+          "id": "eu_proof_of_age",
+          "enabled": true,
+          "mode": "digital_credentials_api",
+          "status": "integration_required"
+        },
+        {
+          "id": "google_digital_credentials",
+          "enabled": true,
+          "mode": "digital_credentials_api",
+          "status": "integration_required"
+        },
+        {
+          "id": "national_wallet:GR",
+          "enabled": false,
+          "mode": "official_national_adapter",
+          "status": "not_implemented"
+        }
+      ]
+    }
+  }
+}

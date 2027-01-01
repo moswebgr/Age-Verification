@@ -4,7 +4,7 @@ The intended integration is a hosted, user-consented popup flow. A social platfo
 
 ## Important status
 
-The browser SDK in `packages/widget/ageverify.js` is an early integration client. It expects the API contract below, but this repository does **not yet include a production verification backend or live government/wallet connections**. Do not use the demo or client result as an access-control decision until the backend validates a trusted proof and issues an authenticated result.
+The repository includes an initial Node.js/PostgreSQL session API and a WordPress integration. The EU wallet proof verifier and live government/wallet connections are **not implemented yet**. The browser SDK is an early integration client; do not use its completion event as an access-control decision.
 
 ## Embed
 
@@ -98,8 +98,8 @@ The API creates an opaque, short-lived browser token and binds the session to th
 
 - [x] Register each relying party and exact allowed browser origin using the API provisioning script.
 - [x] Authenticate partner result retrieval with per-application server credentials; rotate secrets.
-- [ ] Enforce CSRF protection and strict CORS on the backend.
-- [ ] Use cryptographically random, single-use, short-lived sessions.
+- [x] Apply exact-origin CORS checks and short-lived opaque browser sessions.
+- [ ] Add production-grade distributed rate limiting and proxy-aware IP configuration.
 - [ ] Enforce the result on the platform backend, never only in JavaScript.
 - [ ] Rate-limit session creation and polling.
 - [ ] Avoid logging credentials, birth dates, document data, or wallet presentations.

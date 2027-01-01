@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Privacy-first, open-source age assurance for websites, social platforms and online communities. Built for minimal disclosure and flexible integration.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Age Verification — Privacy-first age assurance">
+  <meta property="og:description" content="Verify an age threshold, not a person's identity. Open-source age assurance for the web.">
+  <title>Age Verification — Privacy-first age assurance</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2c;--panel2:#102238;--line:rgba(173,198,226,.14);--text:#f4f8ff;--muted:#a4b4c8;--blue:#6ea8ff;--cyan:#68e0dc;--green:#8ce4b4;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 2%,rgba(39,105,181,.18),transparent 34%),radial-gradient(ellipse at 8% 35%,rgba(35,119,128,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#8fc5ff,#477fe7);display:grid;place-items:center;color:#07111f;box-shadow:0 7px 25px #397ed944}.brandmark svg{width:22px}.navlinks{display:flex;gap:28px;align-items:center;color:var(--muted);font-size:14px}.navlinks a:hover,.textlink:hover{color:white}.navcta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:11px 17px;font-size:14px;font-weight:700;transition:.2s}.navcta,.primary{background:#eaf3ff;color:#081526}.navcta:hover,.primary:hover{background:#bcd8ff;transform:translateY(-1px)}.secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text)}.secondary:hover{background:#ffffff12}.menu{display:none;background:none;border:0;color:white;font-size:24px}.hero{padding:104px 0 84px;display:grid;grid-template-columns:1.04fr .96fr;gap:65px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9caff;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #8ce4b4}.hero h1{font-size:clamp(44px,6.1vw,76px);line-height:1.04;letter-spacing:-.065em;margin:22px 0}.gradient{background:linear-gradient(95deg,#9ac6ff 10%,#73e1df 90%);background-clip:text;-webkit-background-clip:text;color:transparent}.lead{max-width:570px;color:var(--muted);font-size:18px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 24px}.micro{color:#7f93aa;font-size:12px}.visual{position:relative;padding:28px;border:1px solid #b5d5ff24;border-radius:24px;background:linear-gradient(145deg,#132943,#0b192a 70%);box-shadow:0 35px 100px #0007;overflow:hidden}.visual:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#4b9dff20;filter:blur(60px);right:-70px;top:-100px}.window{position:relative;border:1px solid #ffffff17;background:#081421;border-radius:16px;padding:18px}.windowbar{display:flex;gap:6px;margin-bottom:22px}.windowbar i{width:7px;height:7px;background:#48617b;border-radius:50%}.verifycard{max-width:310px;margin:0 auto;padding:24px 20px;text-align:center;border-radius:14px;background:#10243a;border:1px solid #9ac6ff22}.shield{width:58px;height:58px;margin:0 auto 15px;border-radius:18px;background:linear-gradient(145deg,#244c7a,#142f4d);display:grid;place-items:center;color:#9bc9ff}.shield svg{width:30px}.verifycard h3{margin:0 0 7px;font-size:18px}.verifycard p{margin:0;color:#9eb0c4;font-size:12px}.status{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px 0 14px;padding:9px;border-radius:8px;background:#8ce4b411;color:#a3edc1;font-size:11px}.status b{width:6px;height:6px;border-radius:50%;background:#8ce4b4}.fakebutton{padding:10px;border-radius:8px;background:#d9eaff;color:#0b1a2a;font-weight:800;font-size:12px}.under{font-size:10px;color:#72869d;margin-top:12px}.floating{position:absolute;right:9px;bottom:40px;padding:12px 14px;border:1px solid #ffffff18;background:#142b43;border-radius:10px;color:#c5d6e9;font-size:11px;box-shadow:0 15px 35px #0006}.floating strong{display:block;color:#fff;font-size:12px}.section{padding:78px 0}.sectionhead{max-width:680px;margin-bottom:34px}.kicker{color:#7db5ff;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.13;margin:12px 0}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:25px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#102238aa,#0b1928aa)}.icon{width:42px;height:42px;border-radius:12px;background:#6ea8ff17;color:#8ebeff;display:grid;place-items:center;margin-bottom:18px}.icon svg{width:21px;height:21px}.feature h3{font-size:17px;margin:0 0 8px}.feature p{font-size:14px;color:var(--muted);margin:0}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.step{position:relative;padding:18px 14px;border:1px solid var(--line);background:#0d1b2c;border-radius:12px;min-height:145px}.step small{color:#7db5ff;font-weight:800}.step strong{display:block;margin:10px 0 5px;font-size:14px}.step span{font-size:12px;color:var(--muted)}.step:not(:last-child):after{content:"→";position:absolute;right:-14px;top:50%;z-index:2;color:#6ea8ff;font-size:18px}.privacy{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;padding:35px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#10243a,#0c1a2a)}.privacy h2{margin-top:0}.privacy p{color:var(--muted)}.checks{display:grid;gap:13px}.check{display:flex;gap:12px;align-items:flex-start;color:#d8e5f4;font-size:14px}.check i{font-style:normal;color:var(--green);font-weight:900}.integrations{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.integration{padding:22px;border:1px solid var(--line);border-radius:14px;background:#0d1b2c}.integrationtop{display:flex;align-items:center;justify-content:space-between}.integration h3{margin:12px 0 6px}.integration p{color:var(--muted);font-size:13px;margin:0 0 15px}.tag{font-size:10px;letter-spacing:.07em;text-transform:uppercase;border:1px solid #7fa8d733;color:#a9caff;padding:4px 8px;border-radius:20px}.integration a{color:#9bc4ff;font-size:12px;font-weight:700}.codebox{margin-top:26px;background:#050d17;border:1px solid var(--line);border-radius:14px;overflow:hidden}.codehead{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);color:#9db0c7;font-size:12px}.copy{border:1px solid var(--line);border-radius:7px;background:#ffffff0a;color:#d8e8fb;padding:6px 10px;font-size:11px;cursor:pointer}.codebox pre{padding:20px;margin:0;overflow:auto;color:#c5dcf5;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.notice{margin-top:25px;padding:16px 18px;border:1px solid #e8b65b35;border-radius:10px;background:#d79b1910;color:#d7c39e;font-size:13px}.notice strong{color:#f3d9a6}.cta{margin:55px 0 75px;padding:48px 30px;text-align:center;border:1px solid #83b9ff25;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#244b7a55,transparent 65%),#0d1b2c}.cta h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:0 0 10px}.cta p{color:var(--muted);margin:0 auto 24px;max-width:560px}.footer{border-top:1px solid var(--line);padding:25px 0;color:#8195ad;font-size:12px}.footrow{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:18px;flex-wrap:wrap}.footlinks a:hover{color:white}.fade{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:850px){.hero{grid-template-columns:1fr;gap:38px;padding:75px 0 55px}.visual{max-width:560px}.grid,.integrations{grid-template-columns:1fr 1fr}.privacy{grid-template-columns:1fr;gap:20px}.flow{grid-template-columns:1fr 1fr}.step:not(:last-child):after{display:none}}@media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:68px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px;background:#0b1929;z-index:5;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.navcta{display:none}.hero{padding-top:62px}.hero h1{font-size:47px}.lead{font-size:16px}.visual{padding:15px}.floating{right:4px;bottom:18px}.section{padding:55px 0}.grid,.integrations{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.step{min-height:auto}.privacy{padding:24px}.cta{padding:38px 20px}.footrow{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#" aria-label="Age Verification home"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Age Verification</a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#integrations">Integrations</a><a href="docs/integration.md">Documentation</a></nav>
+  <a class="navcta" href="https://github.com/moswebgr/Age-Verification">View on GitHub ↗</a>
+  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+</header>
+<main>
+<section class="wrap hero">
+  <div class="fade">
+    <div class="eyebrow"><span class="dot"></span> Open-source · Privacy-first · Built for the web</div>
+    <h1>Prove your age.<br><span class="gradient">Not your identity.</span></h1>
+    <p class="lead">A privacy-first age assurance foundation for websites, social platforms and online communities. Share only the age-threshold result a service needs — not a full identity profile.</p>
+    <div class="actions"><a class="button primary" href="#integrations">Explore integrations <span>→</span></a><a class="button secondary" href="https://github.com/moswebgr/Age-Verification">Explore the project ↗</a></div>
+    <div class="micro">An independent open-source project by MosWeb.</div>
+  </div>
+  <div class="visual fade" aria-label="Illustrative age verification interface preview">
+    <div class="window"><div class="windowbar"><i></i><i></i><i></i></div><div class="verifycard">
+      <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+      <h3>Age check</h3><p>Confirm that you meet the required age threshold.</p>
+      <div class="status"><b></b> Privacy-preserving verification flow</div>
+      <div class="fakebutton">Continue to verification</div>
+      <div class="under">Illustrative interface · Not a live verification</div>
+    </div></div>
+    <div class="floating"><strong>Minimal disclosure</strong>Age threshold only</div>
+  </div>
+</section>
+<section class="section wrap">
+  <div class="sectionhead"><div class="kicker">Designed with purpose</div><h2>Age assurance, without unnecessary exposure.</h2><p>Age checks should help platforms meet access requirements while reducing the personal information they need to handle.</p></div>
+  <div class="grid">
+    <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Data minimisation</h3><p>Designed to return an age-threshold outcome instead of exposing identity documents or a full date of birth to the relying platform.</p></article>
+    <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div><h3>Developer-friendly</h3><p>A reusable integration approach for websites, social networks, forums, online communities and platform backends.</p></article>
+    <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><h3>Interoperability-minded</h3><p>Designed around an extensible approach to age proofs and European wallet interoperability as implementations mature.</p></article>
+  </div>
+</section>
+<section class="section wrap" id="how">
+  <div class="sectionhead"><div class="kicker">The intended flow</div><h2>One clear result. A trusted backend.</h2><p>The browser provides the user experience. Cryptographic proof validation and access decisions belong on trusted servers.</p></div>
+  <div class="flow">
+    <div class="step"><small>01</small><strong>Platform</strong><span>Starts a user-initiated age check.</span></div>
+    <div class="step"><small>02</small><strong>AgeVerify UI</strong><span>Guides the user through the available method.</span></div>
+    <div class="step"><small>03</small><strong>Proof source</strong><span>A wallet or trusted issuer provides an age proof.</span></div>
+    <div class="step"><small>04</small><strong>Verification API</strong><span>Validates the proof server-side.</span></div>
+    <div class="step"><small>05</small><strong>Platform backend</strong><span>Receives an authenticated age-threshold result.</span></div>
+  </div>
+</section>
+<section class="section wrap" id="privacy">
+  <div class="privacy">
+    <div><div class="kicker">Privacy by design</div><h2>Less data. Clearer boundaries.</h2><p>The platform should learn only whether the required age threshold is met. It should not treat a front-end event as proof of age.</p></div>
+    <div class="checks">
+      <div class="check"><i>✓</i><span>Short-lived, one-time verification sessions.</span></div>
+      <div class="check"><i>✓</i><span>Origin allow-lists and authenticated server-to-server results.</span></div>
+      <div class="check"><i>✓</i><span>Designed to avoid identity-document storage in the core service by default.</span></div>
+      <div class="check"><i>✓</i><span>Proof validation and access enforcement on the server side.</span></div>
+      <div class="check"><i>✓</i><span>Open development and documented integration contracts.</span></div>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="integrations">
+  <div class="sectionhead"><div class="kicker">For builders</div><h2>Integrate with the stack you use.</h2><p>SDKs and integration starters are being developed across multiple ecosystems. Check each integration's documentation and maturity before deployment.</p></div>
+  <div class="integrations">
+    <article class="integration"><div class="integrationtop"><span class="tag">Web SDK</span><span>JS</span></div><h3>JavaScript / TypeScript</h3><p>Embeddable verification widget and framework-neutral custom element for web experiences.</p><a href="packages/widget/">Explore widget →</a></article>
+    <article class="integration"><div class="integrationtop"><span class="tag">Backend SDK</span><span>Py</span></div><h3>Python / Django</h3><p>Server-side session creation, authoritative result lookup and Django access-control helpers.</p><a href="integrations/python/">Explore Python →</a></article>
+    <article class="integration"><div class="integrationtop"><span class="tag">Community bot</span><span>Ex</span></div><h3>Elixir / Discord</h3><p>Initial Discord bot integration with verification commands and partner-session API support.</p><a href="integrations/discord-elixir/">Explore Elixir →</a></article>
+  </div>
+  <div class="codebox"><div class="codehead"><span>Quick start · JavaScript</span><button class="copy" id="copy">Copy snippet</button></div><pre><code id="snippet">&lt;script src="https://YOUR-HOST/ageverify.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const ageVerify = AgeVerify.create({
+    apiBaseUrl: "https://YOUR-AGEVERIFY-SERVER/",
+    appId: "YOUR_PUBLIC_APP_ID",
+    allowedAuthOrigins: ["https://YOUR-AGEVERIFY-SERVER"]
+  });
+
+  document.querySelector("#age-check").addEventListener("click", async () =&gt; {
+    const result = await ageVerify.verify({
+      minimumAge: 18,
+      jurisdiction: "EU",
+      purpose: "social-platform-access"
+    });
+    // Enforce access on your platform backend.
+  });
+&lt;/script&gt;</code></pre></div>
+  <div class="notice"><strong>Development status:</strong> This project is in early development and is not production-ready. The EU wallet / mdoc / OpenID4VP proof verifier, trusted issuer validation and production hardening are not yet complete. The interface preview is illustrative and does not verify a real person's age. Do not rely on browser events as proof of age.</div>
+</section>
+<section class="wrap cta">
+  <h2>Build safer experiences.<br><span class="gradient">Keep privacy in the picture.</span></h2>
+  <p>Explore the code, review the integration guides and help improve an open-source approach to age assurance.</p>
+  <div class="actions" style="justify-content:center;margin-bottom:0"><a class="button primary" href="https://github.com/moswebgr/Age-Verification">Contribute on GitHub ↗</a><a class="button secondary" href="docs/integration.md">Read the integration guide</a></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footrow"><span>© <span id="year"></span> Age Verification · An independent project by MosWeb</span><div class="footlinks"><a href="https://github.com/moswebgr/Age-Verification">GitHub</a><a href="LICENSE">Apache 2.0</a><a href="docs/integration.md">Docs</a></div></div><div class="wrap" style="margin-top:12px">Not affiliated with or endorsed by the European Union or any EU institution. Privacy-focused design does not itself guarantee GDPR compliance.</div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('navlinks');
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }));
+  document.getElementById('copy').addEventListener('click', async () => {
+    const button = document.getElementById('copy');
+    const value = document.getElementById('snippet').textContent;
+    try { await navigator.clipboard.writeText(value); button.textContent = 'Copied'; }
+    catch { button.textContent = 'Select code to copy'; }
+    setTimeout(() => button.textContent = 'Copy snippet', 1800);
+  });
+</script>
+</body>
+</html>

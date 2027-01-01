@@ -34,7 +34,7 @@ Headers: `X-AgeVerify-App: <public-app-id>`, browser-generated `Origin`.
 
 Body: `{"minimum_age":18,"purpose":"social-platform-access","jurisdiction":"EU"}`.
 
-Returns a random session ID, a one-time browser session bearer token, an authorization URL and a status URL. The bearer token is held only by the browser SDK and is never the relying-party API key.
+Returns a random session ID, a one-time browser session bearer token, an authorization URL and a status URL. The public `app_id` is also sent as a query parameter so the API can validate browser CORS preflight requests (it is not a secret). The bearer token is held only by the browser SDK and is never the relying-party API key.
 
 ### Read browser session state
 

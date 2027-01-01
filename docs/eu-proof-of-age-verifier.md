@@ -23,3 +23,30 @@ Unknown issuer; invalid signature; malformed mdoc; wrong document type; missing 
 
 ## Out of scope for the relying-party verifier
 Credential issuance, wallet app distribution, government identity proofing, issuer accreditation, and EU certification require separate roles, governance and official onboarding.
+
+
+## Pinned baseline references reviewed (2027-01-01)
+
+Use the Commission's currently published Age Verification Blueprint technical portal as the normative source and pin an immutable specification release/commit in the implementation before writing protocol code:
+
+- Technical specification: https://ageverification.dev/Technical%20Specification/architecture-and-technical-specifications/
+- Normative AV Profile, Annex A: https://ageverification.dev/av-doc-technical-specification/docs/annexes/annex-A/annex-A-av-profile/
+- Official specification source repository: https://github.com/eu-digital-identity-wallet/av-doc-technical-specification
+- Commission overview and current implementation status: https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification
+
+The profile describes ISO mdoc, document type `eu.europa.ec.av.1`, namespace `eu.europa.ec.av.1`, and the boolean age attributes `age_over_18` / `age_over_NN`. Presentation uses the profiled W3C Digital Credentials API and OpenID4VP fallback. Issuance uses OpenID4VCI. Do not invent claim names, namespaces, cryptographic suites, client metadata, request formats, or trust-list parsing rules; derive them from the pinned profile and its referenced standards.
+
+The Commission's current public overview describes the blueprint as feature-ready and states that it is intended to reveal only whether the threshold is met. Its current rollout and trust framework status must be rechecked before each production release. The specification itself notes that some capabilities may not yet be implemented in the reference toolbox.
+
+## Immediate implementation sequence
+
+1. Import or adapt the official verifier/reference libraries where their licence and architecture permit; avoid implementing ISO mdoc cryptography from scratch.
+2. Pin profile/specification revision, dependencies, trust-list schema and signing roots; record provenance and update procedure.
+3. Build a verifier adapter with explicit protocol state machine and strict session/nonce/audience binding.
+4. Implement trust-list signature, issuer authorization and freshness validation from the official specification.
+5. Implement mdoc device response and issuer-authentication validation with official test vectors.
+6. Implement Digital Credentials API request flow and OpenID4VP fallback, including browser capability negotiation.
+7. Add one-time presentation consumption, replay cache, distributed rate limiting, structured privacy-safe audit events and key rotation.
+8. Add interoperability tests against official Commission/Member State test environments before enabling production traffic.
+
+Do not expose a production "verified" outcome until all required checks pass. A missing trust list, stale trust data, unsupported profile, cryptographic error, or unavailable status dependency must fail closed.

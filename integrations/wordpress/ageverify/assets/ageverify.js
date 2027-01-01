@@ -16,7 +16,7 @@
         purpose: button.dataset.purpose || "access",
         jurisdiction: button.dataset.jurisdiction || "EU"
       });
-      status.textContent = "Verification flow completed. The website must confirm the result server-side.";
+      status.textContent = "Proof flow completed. The website backend must confirm the authoritative result.";
       root.dispatchEvent(new CustomEvent("ageverify:complete", {
         bubbles: true, detail: { verificationId: result.verificationId || null }
       }));

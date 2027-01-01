@@ -194,7 +194,7 @@ app.post("/v1/partner/sessions", rateLimit, loadApp, async (req, res, next) => {
     const base = process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`;
     res.status(201).set("Cache-Control", "no-store").json({
       session_id: sessionId,
-      authorization_url: `${base.replace(/\\/$/, "")}/authorize/${sessionId}`,
+      authorization_url: `${base.replace(/\/$/, "")}/authorize/${sessionId}`,
       expires_at: expiresAt.toISOString()
     });
   } catch (error) {

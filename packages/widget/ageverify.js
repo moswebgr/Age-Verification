@@ -97,6 +97,10 @@
             }
             request(session.status_url, null, session.session_token).then(function (result) {
               if (result.status === "verified") {
+                if (result.age_threshold_met !== true) {
+                  fail(new Error("The required age threshold was not met"));
+                  return;
+                }
                 finished = true;
                 cleanup();
                 resolve({

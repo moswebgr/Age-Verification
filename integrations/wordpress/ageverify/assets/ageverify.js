@@ -16,9 +16,27 @@
         purpose: button.dataset.purpose || "access",
         jurisdiction: button.dataset.jurisdiction || "EU"
       });
-      status.textContent = "Proof flow completed. The website backend must confirm the authoritative result.";
-      root.dispatchEvent(new CustomEvent("ageverify:complete", {
-        bubbles: true, detail: { verificationId: result.verificationId || null }
+      const response = await fetch(config.resultEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
+        body: JSON.stringify({ session_id: result.verificationId })
+      });
+      const authoritative = await response.json();
+      if (!response.ok || authoritative.status !== "verified") {
+        throw new Error("The server could not confirm the verification result.");
+      }
+      if (!authoritative.age_threshold_met) {
+        status.textContent = "The required age threshold was not met.";
+        root.dispatchEvent(new CustomEvent("ageverify:denied", {
+          bubbles: true, detail: { minimumAge: authoritative.minimum_age }
+        }));
+        return;
+      }
+      status.textContent = "Age verified by the server. Protected WordPress content can now be displayed.";
+      root.dispatchEvent(new CustomEvent("ageverify:verified", {
+        bubbles: true, detail: { minimumAge: authoritative.minimum_age }
       }));
     } catch (error) {
       status.textContent = "Age verification is unavailable. Please try again later.";

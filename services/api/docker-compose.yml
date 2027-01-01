@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ageverify
+      POSTGRES_USER: ageverify
+      POSTGRES_PASSWORD: change-me-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - ageverify_pg:/var/lib/postgresql/data
+      - ./migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ageverify -d ageverify"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      NODE_ENV: development
+      PORT: 8080
+      DATABASE_URL: postgres://ageverify:change-me-local-only@db:5432/ageverify
+      INTERNAL_VERIFIER_TOKEN: local-only-change-this-secret-before-use
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  ageverify_pg:

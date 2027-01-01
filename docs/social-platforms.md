@@ -8,7 +8,7 @@ This project aims to make age verification reusable by social networks. It does 
 |---|---|---|
 | A social network's own website/app | Official partner API or approved age-assurance interface | Proposed; requires platform cooperation |
 | Community/forum software | JavaScript SDK + backend REST API | SDK/API design |
-| Discord communities | Bot or official app integration where permitted; external verification handoff | Proposed; requires bot implementation and Discord policy review |
+| Discord communities | Elixir/Nostrum bot with `/verify` and `/verify_status`, using authenticated partner API and hosted verification handoff | Initial code added in `integrations/discord-elixir/`; requires deployment, proof-verifier completion, and Discord policy review |
 | Self-hosted social networks | Native module or server API | Documented integration route |
 | Custom social network | Server SDK + REST API + web popup | Intended primary integration |
 | Instagram, Facebook, TikTok, YouTube, X, Snapchat, Reddit | Only official APIs, approved partner routes, or permitted link-out flow | No native integration claimed |

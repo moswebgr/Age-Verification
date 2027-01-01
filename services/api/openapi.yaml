@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: AgeVerify API
+  version: 0.1.0
+  description: Initial session and relying-party API. A production EU proof verifier is not yet included.
+servers:
+  - url: https://verify.example
+paths:
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Service health
+  /v1/sessions:
+    post:
+      operationId: createSession
+      summary: Create a short-lived browser verification session
+      parameters:
+        - in: header
+          name: X-AgeVerify-App
+          required: true
+          schema: { type: string }
+        - in: query
+          name: app_id
+          required: true
+          description: Public app identifier used to validate CORS preflight.
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [minimum_age, purpose]
+              properties:
+                minimum_age: { type: integer, minimum: 1, maximum: 120, default: 18 }
+                purpose: { type: string, minLength: 2, maxLength: 80 }
+                jurisdiction: { type: [string, "null"], example: EU }
+      responses:
+        "201":
+          description: Created session
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [session_id, session_token, authorization_url, status_url, expires_at]
+                properties:
+                  session_id: { type: string }
+                  session_token: { type: string, description: One-time browser bearer token; never a proof of age. }
+                  authorization_url: { type: string, format: uri }
+                  status_url: { type: string }
+                  expires_at: { type: string, format: date-time }
+        "403": { description: Origin is not registered for this app }
+  /v1/sessions/{sessionId}:
+    get:
+      operationId: getSessionStatus
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-AgeVerify-App
+          required: true
+          schema: { type: string }
+        - in: query
+          name: app_id
+          required: true
+          schema: { type: string }
+      security:
+        - BrowserSessionToken: []
+      responses:
+        "200":
+          description: Browser-safe state only
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [pending, verified, denied, expired, failed] }
+  /v1/partner/sessions/{sessionId}/result:
+    get:
+      operationId: getPartnerResult
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-AgeVerify-App
+          required: true
+          schema: { type: string }
+      security:
+        - PartnerApiKey: []
+      responses:
+        "200":
+          description: Authoritative result after trusted proof validation
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, minimum_age, age_threshold_met]
+                properties:
+                  status: { const: verified }
+                  minimum_age: { type: integer }
+                  age_threshold_met: { type: boolean }
+        "409": { description: Session is not verified yet }
+        "404": { description: Session not found for this relying party }
+  /v1/internal/sessions/{sessionId}/complete:
+    post:
+      operationId: completeVerifiedSession
+      description: Internal trust boundary. Call only after a verifier adapter has cryptographically validated a genuine proof.
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+      security:
+        - InternalVerifierToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [age_threshold_met]
+              properties:
+                age_threshold_met: { type: boolean }
+                verifier_reference: { type: string, maxLength: 128 }
+      responses:
+        "200": { description: Session marked as verified }
+        "401": { description: Internal verifier authentication failed }
+        "409": { description: Session is not pending or has expired }
+components:
+  securitySchemes:
+    BrowserSessionToken:
+      type: http
+      scheme: bearer
+      description: Short-lived per-session token for polling only.
+    PartnerApiKey:
+      type: http
+      scheme: bearer
+      description: Private relying-party API key. Store only server-side.
+    InternalVerifierToken:
+      type: apiKey
+      in: header
+      name: X-Internal-Verifier-Token

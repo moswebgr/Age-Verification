@@ -19,7 +19,8 @@ app.use(express.json({ limit: "16kb", strict: true }));
 app.use("/v1", async (req, res, next) => {
   const origin = req.get("Origin");
   if (!origin) return next(); // server-to-server request
-  const appId = req.get("X-AgeVerify-App");
+  // Browsers omit custom header values on preflight; app_id in the URL is public.
+  const appId = req.get("X-AgeVerify-App") || req.query.app_id;
   if (!appId) return res.status(403).json({ error: "missing_app_id" });
   try {
     const result = await pool.query(
